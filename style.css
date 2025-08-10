@@ -1,0 +1,195 @@
+/* =========
+   Base
+========= */
+:root{
+  --bg:#0b1220;
+  --fg:#e8ebf2;
+  --muted:#9aa3b6;
+  --card:#121a2b;
+  --border:#273047;
+  --panel:#0e1627;
+  --accent:#4f46e5;
+  --accent-hover:#4338ca;
+  --danger:#ef4444;
+  --danger-hover:#dc2626;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========
+   Layout
+========= */
+.chat-container{
+  width: min(920px, 92vw);
+  margin: 0 auto;
+  padding: 24px;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+}
+
+h1{
+  margin: 8px 0 0;
+  font-size: 22px;
+  letter-spacing: .2px;
+  font-weight: 700;
+}
+
+/* =========
+   Chat area
+========= */
+#chat-box{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  overflow-y: auto;
+  min-height: 320px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+
+/* message row (future-proof for app.js rendering) */
+.msg{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+.msg .avatar{
+  width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#1f2a44;color:#cbd5e1;font-size:14px;flex:0 0 auto;
+  border:1px solid var(--border);
+}
+.msg .bubble{
+  max-width: 80%;
+  background: #182338;
+  border:1px solid var(--border);
+  color: var(--fg);
+  padding:12px 14px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+.msg.user{ justify-content: flex-end; }
+.msg.user .bubble{ background:#193155; }
+.msg.user .avatar{ order:2; }
+.msg.user .bubble{ order:1; }
+.msg.assistant .avatar{ background:#23304f; }
+
+/* =========
+   Composer
+========= */
+.input-area{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+}
+
+#text-input{
+  grid-column: 1 / 2;
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--fg);
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+#text-input::placeholder{ color: var(--muted); }
+#text-input:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79,70,229,.25);
+}
+
+/* buttons */
+button{
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--fg);
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .15s ease, transform .02s ease, border-color .15s ease;
+}
+button:active{ transform: translateY(1px); }
+button:disabled{ opacity:.6; cursor:not-allowed; }
+
+#send-btn{
+  background: var(--accent);
+  border-color: var(--accent);
+}
+#send-btn:hover{ background: var(--accent-hover); border-color: var(--accent-hover); }
+
+/* mic button with image */
+#mic-btn{
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 42px;
+  padding: 0;
+  background: #1a2236;
+}
+#mic-btn.recording{
+  background: var(--danger);
+  border-color: var(--danger);
+}
+#mic-btn.recording:hover{
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
+}
+
+.mic-icon{
+  width: 20px; height: 20px; display: block;
+  filter: invert(92%) sepia(8%) saturate(302%) hue-rotate(180deg) brightness(96%) contrast(92%);
+}
+
+/* status text (if you add one later) */
+.status{
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* =========
+   Scrollbar (nice to have)
+========= */
+#chat-box::-webkit-scrollbar{ width: 10px; }
+#chat-box::-webkit-scrollbar-track{ background: transparent; }
+#chat-box::-webkit-scrollbar-thumb{
+  background: #26314b; border-radius: 8px; border:2px solid transparent; background-clip: padding-box;
+}
+
+/* =========
+   Responsive
+========= */
+@media (max-width: 720px){
+  .chat-container{ gap:12px; padding:16px; }
+  #chat-box{ max-height: 100vh; }
+  .msg .bubble{ max-width: 86%; }
+  .input-area{
+    grid-template-columns: 1fr auto auto;
+    gap:8px;
+  }
+}
